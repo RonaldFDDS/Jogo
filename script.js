@@ -20,6 +20,7 @@ let atual = 0;
 let historiaFinal = "";
 let pontuacao = 0;
 const perguntasPontuadas = new Set();
+const historicoPerguntas = [];
 let faseDaPartida = "inicio";
 
 botaoIniciar.addEventListener("click", iniciaJogo);
@@ -30,6 +31,7 @@ botaoVoltarInicio.addEventListener("click", reiniciaJogo);
 function iniciaJogo() {
   reiniciaJogo();
   faseDaPartida = "jogando";
+  historicoPerguntas.push(atual);
 
   telaInicial.style.display = "none";
   caixaPerguntas.style.display = "block";
@@ -42,6 +44,7 @@ function reiniciaJogo() {
   historiaFinal = "";
   pontuacao = 0;
   perguntasPontuadas.clear();
+  historicoPerguntas.length = 0;
   faseDaPartida = "inicio";
 
   rotuloQuadro.textContent = "";
@@ -93,15 +96,8 @@ function respostaSelecionada(opcaoSelecionada) {
     return;
   }
 
-  if (atual !== 0 && !perguntasPontuadas.has(atual)) {
-    pontuacao += opcaoSelecionada.pontos;
-    perguntasPontuadas.add(atual);
-  }
-
-  const afirmacao = aleatorio(opcaoSelecionada.afirmacao);
-  historiaFinal += afirmacao + " ";
-
   if (opcaoSelecionada.tipo === "gameover") {
+    registraEscolha(opcaoSelecionada);
     mostraGameOver(opcaoSelecionada.mensagem);
     return;
   }
@@ -117,8 +113,12 @@ function respostaSelecionada(opcaoSelecionada) {
   const chegada = perguntas[destino];
   const mudouDeCaminho = origem.caminho !== chegada.caminho;
 
-  if (atual !== 0 && mudouDeCaminho && opcaoSelecionada.tipo !== "trocar") {
-    console.error("Mudança de caminho sem o tipo trocar.");
+  if (
+    atual !== 0 &&
+    mudouDeCaminho &&
+    !["trocar", "voltar"].includes(opcaoSelecionada.tipo)
+  ) {
+    console.error("Mudança de caminho sem uma escolha de troca ou retorno.");
     return;
   }
 
@@ -127,8 +127,35 @@ function respostaSelecionada(opcaoSelecionada) {
     return;
   }
 
+  if (
+    opcaoSelecionada.tipo === "voltar" &&
+    (historicoPerguntas.length < 2 ||
+      destino !== historicoPerguntas[historicoPerguntas.length - 2])
+  ) {
+    console.error("O retorno deve levar ao quadro anterior.");
+    return;
+  }
+
+  registraEscolha(opcaoSelecionada);
+
+  if (opcaoSelecionada.tipo === "voltar") {
+    historicoPerguntas.pop();
+  } else {
+    historicoPerguntas.push(destino);
+  }
+
   atual = destino;
   mostraPergunta();
+}
+
+function registraEscolha(opcaoSelecionada) {
+  if (!perguntasPontuadas.has(atual)) {
+    pontuacao += opcaoSelecionada.pontos;
+    perguntasPontuadas.add(atual);
+  }
+
+  const afirmacao = aleatorio(opcaoSelecionada.afirmacao);
+  historiaFinal += afirmacao + " ";
 }
 
 function mostraGameOver(mensagem) {
