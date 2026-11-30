@@ -1,8 +1,7 @@
 export const perguntas = [
   {
     caminho: "A",
-    enunciado:
-      "Você chega à recepção. A recrutadora vem ao seu encontro e sorri. Como começa a entrevista?",
+    enunciado: "A recrutadora recebe você. Como começa a entrevista?",
     alternativas: [
       {
         texto: "Chegar atrasado e reclamar que a empresa deveria ter esperado.",
@@ -30,19 +29,11 @@ export const perguntas = [
   },
   {
     caminho: "B",
-    enunciado:
-      "“Conte um pouco sobre você”, pede a recrutadora. Qual resposta dá o tom certo?",
+    enunciado: "Como você se apresenta à recrutadora?",
     alternativas: [
       {
-        texto: "Pedir um instante e voltar à apresentação para organizar melhor sua resposta.",
-        afirmacao: ["Você pediu para retomar sua apresentação e organizou as ideias."],
-        tipo: "voltar",
-        pontos: 1,
-        proxima: 0,
-      },
-      {
-        texto: "Contar brevemente sua trajetória, sem destacar ainda o que se relaciona à vaga.",
-        afirmacao: ["Você apresentou sua trajetória e pode conectá-la melhor à vaga."],
+        texto: "Mencionar uma experiência que ajude a recrutadora a conhecer melhor seu perfil.",
+        afirmacao: ["Você destacou uma experiência que ajuda a recrutadora a conhecer seu perfil."],
         tipo: "trocar",
         pontos: 1,
         proxima: 2,
@@ -54,12 +45,19 @@ export const perguntas = [
         pontos: 2,
         proxima: 2,
       },
+      {
+        texto: "Inventar uma formação ou experiência profissional para parecer mais qualificado(a).",
+        afirmacao: ["Você inventou informações sobre sua formação e experiência."],
+        tipo: "gameover",
+        pontos: 0,
+        mensagem:
+          "A recrutadora percebe a falta de honestidade e encerra a entrevista. Você não foi contratado(a).",
+      },
     ],
   },
   {
     caminho: "A",
-    enunciado:
-      "“Por que você quer trabalhar conosco?”, pergunta a recrutadora. O que você responde?",
+    enunciado: "Por que quer trabalhar nesta empresa?",
     alternativas: [
       {
         texto: "Conectar seus objetivos e habilidades às responsabilidades da vaga.",
@@ -69,33 +67,26 @@ export const perguntas = [
         proxima: 3,
       },
       {
-        texto: "Voltar à sua apresentação para acrescentar uma experiência relevante.",
-        afirmacao: ["Você voltou à apresentação e acrescentou uma experiência relevante."],
-        tipo: "voltar",
-        pontos: 1,
-        proxima: 1,
-      },
-      {
-        texto: "Dizer que a vaga parece interessante, mas ainda sem relacioná-la aos seus objetivos.",
-        afirmacao: ["Você demonstrou interesse e pode explicar melhor como a vaga combina com seus objetivos."],
+        texto: "Destacar uma iniciativa da empresa que chamou sua atenção e explicar por que quer conhecê-la melhor.",
+        afirmacao: ["Você destacou algo da empresa que despertou seu interesse."],
         tipo: "trocar",
         pontos: 1,
         proxima: 3,
+      },
+      {
+        texto: "Dizer que não conhece a empresa e que aceitaria qualquer vaga, sem se importar com o trabalho.",
+        afirmacao: ["Você demonstrou desinteresse pela empresa e pela função."],
+        tipo: "gameover",
+        pontos: 0,
+        mensagem:
+          "A recrutadora não percebeu interesse ou compatibilidade com a vaga. Você não foi contratado(a).",
       },
     ],
   },
   {
     caminho: "B",
-    enunciado:
-      "A recrutadora pergunta quais são seus pontos fortes. Como comprovar uma habilidade?",
+    enunciado: "Quais são seus pontos fortes?",
     alternativas: [
-      {
-        texto: "Listar algumas habilidades, mas ainda sem dar exemplos concretos.",
-        afirmacao: ["Você citou habilidades e pode fortalecê-las com exemplos."],
-        tipo: "trocar",
-        pontos: 1,
-        proxima: 4,
-      },
       {
         texto: "Contar um exemplo concreto e explicar o resultado que alcançou.",
         afirmacao: ["Você comprovou uma habilidade com um exemplo concreto."],
@@ -104,18 +95,25 @@ export const perguntas = [
         proxima: 4,
       },
       {
-        texto: "Voltar à resposta sobre seu interesse e incluir uma habilidade importante.",
-        afirmacao: ["Você retomou sua resposta e destacou uma habilidade relevante."],
-        tipo: "voltar",
+        texto: "Citar uma habilidade que está desenvolvendo e explicar em que situação já a usou.",
+        afirmacao: ["Você relacionou uma habilidade em desenvolvimento a uma experiência."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 2,
+        proxima: 4,
+      },
+      {
+        texto: "Afirmar que é melhor do que os outros candidatos e se recusar a dar exemplos.",
+        afirmacao: ["Você se recusou a demonstrar suas habilidades e desrespeitou os demais candidatos."],
+        tipo: "gameover",
+        pontos: 0,
+        mensagem:
+          "A recrutadora encerra a entrevista após a resposta desrespeitosa. Você não foi contratado(a).",
       },
     ],
   },
   {
     caminho: "A",
-    enunciado:
-      "“Como você trabalha em equipe?”, pergunta a recrutadora. Qual história contar?",
+    enunciado: "Como você trabalha em equipe?",
     alternativas: [
       {
         texto: "Dizer que fez sozinho o trabalho de toda a equipe.",
@@ -126,11 +124,11 @@ export const perguntas = [
           "A falta de honestidade prejudica a confiança da equipe. Você não foi contratado(a) nesta seleção.",
       },
       {
-        texto: "Voltar à resposta sobre seus pontos fortes e dar um exemplo de colaboração.",
-        afirmacao: ["Você relacionou seus pontos fortes a uma experiência de equipe."],
-        tipo: "voltar",
+        texto: "Explicar como dividiu tarefas e manteve a comunicação durante um trabalho em grupo.",
+        afirmacao: ["Você explicou como colaborou e se comunicou em um trabalho em grupo."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 3,
+        proxima: 5,
       },
       {
         texto: "Descrever uma colaboração e explicar qual foi sua contribuição.",
@@ -143,15 +141,14 @@ export const perguntas = [
   },
   {
     caminho: "B",
-    enunciado:
-      "A conversa chega a um desafio profissional. Como você conta o que aconteceu?",
+    enunciado: "Conte sobre um desafio profissional.",
     alternativas: [
       {
-        texto: "Voltar à resposta sobre equipe e explicar como resolveram um problema juntos.",
-        afirmacao: ["Você voltou ao exemplo de equipe e explicou como resolveram um problema."],
-        tipo: "voltar",
+        texto: "Contar sobre um desafio do dia a dia e a estratégia que usou para resolvê-lo.",
+        afirmacao: ["Você contou sobre um desafio e a estratégia que usou para resolvê-lo."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 4,
+        proxima: 6,
       },
       {
         texto: "Culpar os colegas e afirmar que você nunca erra.",
@@ -172,8 +169,7 @@ export const perguntas = [
   },
   {
     caminho: "A",
-    enunciado:
-      "“O que você ainda precisa desenvolver?”, pergunta a recrutadora. O que dizer?",
+    enunciado: "O que você quer melhorar?",
     alternativas: [
       {
         texto: "Citar um ponto real e explicar o que está fazendo para melhorar.",
@@ -183,25 +179,25 @@ export const perguntas = [
         proxima: 7,
       },
       {
-        texto: "Citar um ponto genérico, sem explicar como está trabalhando para melhorar.",
-        afirmacao: ["Você identificou uma oportunidade de desenvolvimento, mas pode detalhar seu plano."],
+        texto: "Falar de uma competência que deseja aprimorar e de um passo para desenvolvê-la.",
+        afirmacao: ["Você identificou uma competência que deseja aprimorar e como desenvolvê-la."],
         tipo: "trocar",
         pontos: 1,
         proxima: 7,
       },
       {
-        texto: "Voltar ao desafio que contou e explicar o que faria diferente hoje.",
-        afirmacao: ["Você refletiu novamente sobre o desafio e o que faria diferente."],
-        tipo: "voltar",
-        pontos: 1,
-        proxima: 5,
+        texto: "Afirmar que não tem nada a desenvolver e se irritar com a pergunta.",
+        afirmacao: ["Você rejeitou a oportunidade de refletir sobre seu desenvolvimento."],
+        tipo: "gameover",
+        pontos: 0,
+        mensagem:
+          "A recrutadora não viu abertura para aprendizado e encerra a entrevista. Você não foi contratado(a).",
       },
     ],
   },
   {
     caminho: "B",
-    enunciado:
-      "A recrutadora apresenta um problema inesperado do dia a dia da função. Como agir?",
+    enunciado: "Como resolveria um problema inesperado no trabalho?",
     alternativas: [
       {
         texto: "Confirmar as prioridades com a equipe antes de escolher uma solução.",
@@ -211,32 +207,32 @@ export const perguntas = [
         proxima: 8,
       },
       {
-        texto: "Voltar à resposta sobre desenvolvimento e contar como aprendeu algo novo.",
-        afirmacao: ["Você retomou seu plano de desenvolvimento com um exemplo."],
-        tipo: "voltar",
-        pontos: 1,
-        proxima: 6,
-      },
-      {
         texto: "Explicar como entenderia o problema, buscaria opções e avaliaria resultados.",
         afirmacao: ["Você apresentou um processo claro para resolver problemas."],
         tipo: "trocar",
         pontos: 2,
         proxima: 8,
       },
+      {
+        texto: "Começar a agir sem entender o problema e ignorar a equipe.",
+        afirmacao: ["Você decidiu agir sem entender o problema ou alinhar-se com a equipe."],
+        tipo: "gameover",
+        pontos: 0,
+        mensagem:
+          "A recrutadora considera que agir sem avaliar o problema ou ouvir a equipe colocaria o trabalho em risco. Você não foi contratado(a).",
+      },
     ],
   },
   {
     caminho: "A",
-    enunciado:
-      "“E se você discordar de alguém da equipe?”, pergunta a recrutadora. O que faria?",
+    enunciado: "Como lidaria com uma discordância na equipe?",
     alternativas: [
       {
-        texto: "Voltar ao problema anterior e explicar como pediria ajuda à equipe.",
-        afirmacao: ["Você explicou como buscaria apoio para resolver um problema."],
-        tipo: "voltar",
+        texto: "Apresentar seu ponto de vista e propor comparar as ideias com os objetivos do projeto.",
+        afirmacao: ["Você propôs avaliar as ideias com respeito e foco nos objetivos."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 7,
+        proxima: 9,
       },
       {
         texto: "Ouvir a outra pessoa, expor seu ponto com respeito e buscar um acordo.",
@@ -257,15 +253,14 @@ export const perguntas = [
   },
   {
     caminho: "B",
-    enunciado:
-      "A vaga usa uma ferramenta que você ainda não conhece. Como responder?",
+    enunciado: "A vaga exige uma ferramenta que você não conhece. O que faria?",
     alternativas: [
       {
-        texto: "Voltar à conversa sobre divergências e explicar como aprenderia com a equipe.",
-        afirmacao: ["Você relacionou colaboração e aprendizado."],
-        tipo: "voltar",
+        texto: "Contar sobre uma ferramenta parecida que já aprendeu a usar e como se adaptaria.",
+        afirmacao: ["Você relacionou uma experiência anterior à disposição para aprender."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 8,
+        proxima: 10,
       },
       {
         texto: "Fingir que domina a ferramenta e inventar experiências.",
@@ -286,8 +281,7 @@ export const perguntas = [
   },
   {
     caminho: "A",
-    enunciado:
-      "“Como você organiza várias tarefas com o mesmo prazo?”, pergunta a recrutadora.",
+    enunciado: "Como organiza várias tarefas com o mesmo prazo?",
     alternativas: [
       {
         texto: "Esconder atrasos até que alguém perceba que uma tarefa não foi feita.",
@@ -305,18 +299,17 @@ export const perguntas = [
         proxima: 11,
       },
       {
-        texto: "Voltar à pergunta sobre a ferramenta e explicar como organizaria seu aprendizado.",
-        afirmacao: ["Você mostrou como organizaria o tempo para aprender algo novo."],
-        tipo: "voltar",
+        texto: "Anotar as tarefas e confirmar com a equipe qual deve ser feita primeiro.",
+        afirmacao: ["Você organizou as tarefas e alinhou prioridades com a equipe."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 9,
+        proxima: 11,
       },
     ],
   },
   {
     caminho: "B",
-    enunciado:
-      "A recrutadora pergunta como você reage a um feedback difícil.",
+    enunciado: "Como reage a um feedback difícil?",
     alternativas: [
       {
         texto: "Ouvir, pedir exemplos e combinar ações para melhorar.",
@@ -326,11 +319,11 @@ export const perguntas = [
         proxima: 12,
       },
       {
-        texto: "Voltar à resposta sobre prazos e contar como avisaria sobre um atraso.",
-        afirmacao: ["Você explicou como comunicaria um impedimento com antecedência."],
-        tipo: "voltar",
+        texto: "Refletir sobre o feedback e pedir um tempo para pensar em como aplicá-lo.",
+        afirmacao: ["Você se mostrou disposto a refletir sobre o feedback e aplicá-lo."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 10,
+        proxima: 12,
       },
       {
         texto: "Interromper a recrutadora e dizer que críticas são sempre injustas.",
@@ -344,8 +337,7 @@ export const perguntas = [
   },
   {
     caminho: "A",
-    enunciado:
-      "“O que você pode acrescentar à nossa equipe?”, pergunta a recrutadora.",
+    enunciado: "O que você pode acrescentar à equipe?",
     alternativas: [
       {
         texto: "Dizer que a empresa deveria agradecer por você aceitar a vaga.",
@@ -356,11 +348,11 @@ export const perguntas = [
           "A recrutadora encerra a entrevista após a resposta desrespeitosa. Você não foi contratado(a).",
       },
       {
-        texto: "Voltar ao feedback e contar como aplicaria uma orientação no trabalho.",
-        afirmacao: ["Você deu um exemplo de como transforma feedback em ação."],
-        tipo: "voltar",
+        texto: "Mencionar uma qualidade pessoal e explicar como ela pode ajudar no trabalho.",
+        afirmacao: ["Você relacionou uma qualidade pessoal à contribuição no trabalho."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 11,
+        proxima: 13,
       },
       {
         texto: "Relacionar suas experiências às necessidades da equipe e ao que quer aprender.",
@@ -373,8 +365,7 @@ export const perguntas = [
   },
   {
     caminho: "B",
-    enunciado:
-      "A recrutadora pergunta se você tem dúvidas sobre a vaga. O que pergunta?",
+    enunciado: "Que dúvida você tem sobre a vaga?",
     alternativas: [
       {
         texto: "Perguntar como são os benefícios e o horário da vaga.",
@@ -384,25 +375,25 @@ export const perguntas = [
         proxima: 14,
       },
       {
-        texto: "Voltar à resposta sobre sua contribuição e pedir mais detalhes sobre a equipe.",
-        afirmacao: ["Você pediu mais informações para entender melhor a equipe."],
-        tipo: "voltar",
-        pontos: 1,
-        proxima: 12,
-      },
-      {
         texto: "Perguntar como é o dia a dia da função e como o sucesso será avaliado.",
         afirmacao: ["Você fez perguntas relevantes sobre a função e as expectativas."],
         tipo: "trocar",
         pontos: 2,
         proxima: 14,
       },
+      {
+        texto: "Exigir uma promessa de promoção antes de ouvir os detalhes da função.",
+        afirmacao: ["Você exigiu uma promoção antes de conhecer as responsabilidades da vaga."],
+        tipo: "gameover",
+        pontos: 0,
+        mensagem:
+          "A recrutadora encerra a conversa porque você não demonstrou interesse em compreender a função. Você não foi contratado(a).",
+      },
     ],
   },
   {
     caminho: "A",
-    enunciado:
-      "A entrevista está chegando ao fim. Como você se despede?",
+    enunciado: "Como você encerra a entrevista?",
     alternativas: [
       {
         texto: "Agradecer pelo tempo, confirmar as próximas etapas e se despedir com cordialidade.",
@@ -412,11 +403,11 @@ export const perguntas = [
         proxima: 15,
       },
       {
-        texto: "Voltar à pergunta sobre suas dúvidas e fazer uma última pergunta.",
-        afirmacao: ["Você voltou para esclarecer uma última dúvida sobre a vaga."],
-        tipo: "voltar",
+        texto: "Confirmar como receberá o retorno e se despedir com cordialidade.",
+        afirmacao: ["Você confirmou as próximas etapas e encerrou a conversa com cordialidade."],
+        tipo: "trocar",
         pontos: 1,
-        proxima: 13,
+        proxima: 15,
       },
       {
         texto: "Interromper a recrutadora e sair sem se despedir.",

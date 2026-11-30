@@ -54,7 +54,7 @@ function reiniciaJogo() {
   tituloResultado.textContent = "";
   textoResultado.textContent = "";
 
-  telaInicial.style.display = "block";
+  telaInicial.style.display = "grid";
   caixaPerguntas.style.display = "none";
   caixaAlternativas.style.display = "none";
   caixaResultado.style.display = "none";
@@ -187,14 +187,15 @@ function mostraDesfecho(mensagem) {
   caixaAlternativas.style.display = "none";
   caixaResultado.style.display = "block";
   const pontuacaoMaxima = perguntasPontuadas.size * 2;
-  const contratada = pontuacao >= pontuacaoMaxima * 0.8;
+  const pontuacaoMinima = Math.ceil(pontuacaoMaxima * 0.6);
+  const contratada = pontuacao >= pontuacaoMinima;
   tituloResultado.textContent = contratada ? "VOCÊ FOI CONTRATADO(A)!" : "VOCÊ NÃO FOI CONTRATADO(A)";
   textoResultado.textContent =
     mensagem +
     "\n\n" +
     (contratada
       ? "A recrutadora sorri e estende a mão: “Queremos você na equipe! Você foi contratado(a).”"
-      : "A recrutadora agradece pela conversa: “Desta vez, seguiremos com outra pessoa.” Você não foi contratado(a), mas pode usar essa experiência para se preparar para a próxima oportunidade.") +
+      : `Você não foi contratado(a) porque não atingiu a pontuação mínima de 60%: precisava de ${pontuacaoMinima} pontos e fez ${pontuacao}. A recrutadora agradece pela conversa: “Desta vez, seguiremos com outra pessoa.”`) +
     `\n\nPontuação: ${pontuacao}/${pontuacaoMaxima}\n\nResumo da sua entrevista:\n` +
     historiaFinal;
   botaoJogarNovamente.textContent = "Refazer entrevista";
